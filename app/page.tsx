@@ -61,18 +61,32 @@ export default function Home() {
   const [time, setTime] = useState<number | null>(null);
   const [current, setCurrent] = useState<Activity | null>(null);
   const [copied, setCopied] = useState(false);
+  const [generationMode, setGenerationMode] = useState<"random" | "filtered">("random");
 
   const available = useMemo(() => activities.filter((item) => (!category || item.category === category) && (!time || item.minutes <= time)), [category, time]);
 
-  function generate(forcedCategory?: string) {
-    const nextCategory = forcedCategory ?? category;
-    if (forcedCategory) setCategory(forcedCategory);
-    let pool = activities.filter((item) => (!nextCategory || item.category === nextCategory) && (!time || item.minutes <= time));
-    if (!pool.length) pool = activities.filter((item) => !nextCategory || item.category === nextCategory);
+  function revealResult() {
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setTimeout(() => document.getElementById("rescue")?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "start" }), 50);
+  }
+
+  function chooseFrom(pool: Activity[], mode: "random" | "filtered") {
+    if (!pool.length) return;
     const choices = current && pool.length > 1 ? pool.filter((item) => item.title !== current.title) : pool;
     setCurrent(choices[Math.floor(Math.random() * choices.length)]);
+    setGenerationMode(mode);
     setCopied(false);
-    setTimeout(() => document.getElementById("rescue")?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+    revealResult();
+  }
+
+  function generateRandom() {
+    setCategory(null);
+    setTime(null);
+    chooseFrom(activities, "random");
+  }
+
+  function generateFiltered() {
+    chooseFrom(available, "filtered");
   }
 
   async function copyCard() {
@@ -107,8 +121,8 @@ export default function Home() {
         <p className="eyebrow">A preschool teacher’s pocket rescue</p>
         <h1>Fourteen children are looking at you.</h1>
         <p className="hero-sub">You know hundreds of things to do. You can remember exactly none of them. Tap the crisis. Get the words. Save the moment.</p>
-        <button className="panic-button" onClick={() => generate()}>
-          <span>I NEED ANYTHING. RIGHT NOW.</span>
+        <button type="button" className="panic-button" onClick={generateRandom}>
+          <span>JUST GIVE ME SOMETHING</span>
           <small>No choices. Just rescue me.</small>
         </button>
         <p className="permission">No laminating. No Pinterest. No twelve step setup.</p>
@@ -116,12 +130,12 @@ export default function Home() {
 
       <section className="chooser" aria-labelledby="need-heading">
         <div className="section-heading">
-          <p>STEP ONE</p>
+          <p>OR CHOOSE</p>
           <h2 id="need-heading">What do you need?</h2>
         </div>
         <div className="category-grid">
           {categories.map((item) => (
-            <button key={item.id} className={`category ${category === item.id ? "selected" : ""}`} onClick={() => { setCategory(item.id); setCurrent(null); }} aria-pressed={category === item.id}>
+            <button type="button" key={item.id} className={`category ${category === item.id ? "selected" : ""}`} onClick={() => { setCategory(item.id); setCurrent(null); }} aria-pressed={category === item.id}>
               <span className="category-icon" aria-hidden="true">{item.icon}</span>
               <span><strong>{item.label}</strong><small>{item.note}</small></span>
               <span className="arrow">↗</span>
@@ -135,13 +149,14 @@ export default function Home() {
             <h3>How much time do you have?</h3>
           </div>
           <div className="time-options">
-            {timeOptions.map((value) => <button key={value} onClick={() => setTime(time === value ? null : value)} className={time === value ? "selected" : ""}>{value === 2 ? "2 min" : value === 5 ? "5 min" : "10+ min"}</button>)}
+            {timeOptions.map((value) => <button type="button" key={value} onClick={() => { setTime(time === value ? null : value); setCurrent(null); }} className={time === value ? "selected" : ""} aria-pressed={time === value}>{value === 2 ? "2 min" : value === 5 ? "5 min" : "10+ min"}</button>)}
           </div>
         </div>
 
-        <button className="generate-button" disabled={!category || available.length === 0} onClick={() => generate()}>
+        <button type="button" className="generate-button" disabled={!category || available.length === 0} onClick={generateFiltered}>
           GIVE ME AN IDEA <span>→</span>
         </button>
+        {category && time && available.length === 0 && <p className="no-match" role="status">Nothing in this need fits that time yet. Choose a little more time.</p>}
       </section>
 
       {current && (
@@ -172,18 +187,12 @@ export default function Home() {
             </div>
 
             <div className="result-actions">
-              <button onClick={() => generate()}>Another idea ↻</button>
-              <button onClick={copyCard}>{copied ? "Copied! ✓" : "Copy for later ⧉"}</button>
+              <button type="button" onClick={generationMode === "random" ? generateRandom : generateFiltered}>Another idea ↻</button>
+              <button type="button" onClick={copyCard}>{copied ? "Copied! ✓" : "Copy for later ⧉"}</button>
             </div>
           </div>
         </section>
       )}
-
-      <section className="quick-rescue">
-        <p>NO TIME TO CHOOSE?</p>
-        <h2>One tap rescues</h2>
-        <div>{categories.slice(0, 5).map((item) => <button key={item.id} onClick={() => generate(item.id)}><span>{item.icon}</span>{item.label}</button>)}</div>
-      </section>
 
       <footer>
         <p><strong>You are not unprepared.</strong> Your retrieval system is simply offline.</p>

@@ -55,6 +55,7 @@ const activities: Activity[] = [
 ];
 
 const timeOptions = [2, 5, 10];
+const emergencyActivities = activities.filter((item) => !["snack", "dropoff", "pickup"].includes(item.category));
 
 export default function Home() {
   const [category, setCategory] = useState<string | null>(null);
@@ -82,7 +83,7 @@ export default function Home() {
   function generateRandom() {
     setCategory(null);
     setTime(null);
-    chooseFrom(activities, "random");
+    chooseFrom(emergencyActivities, "random");
   }
 
   function generateFiltered() {
@@ -149,7 +150,7 @@ export default function Home() {
             <h3>How much time do you have?</h3>
           </div>
           <div className="time-options">
-            {timeOptions.map((value) => <button type="button" key={value} onClick={() => { setTime(time === value ? null : value); setCurrent(null); }} className={time === value ? "selected" : ""} aria-pressed={time === value}>{value === 2 ? "2 min" : value === 5 ? "5 min" : "10+ min"}</button>)}
+            {timeOptions.map((value) => <button type="button" key={value} onClick={() => { setTime(time === value ? null : value); setCurrent(null); }} className={time === value ? "selected" : ""} aria-pressed={time === value}>Up to {value} min</button>)}
           </div>
         </div>
 
@@ -181,8 +182,8 @@ export default function Home() {
                 <ol>{current.steps.map((step, index) => <li key={step}><span>{index + 1}</span>{step}</li>)}</ol>
               </div>
               <div className="side-notes">
-                <div><p>THEY ARE LEARNING</p><span>{current.learning}</span></div>
                 <div className="escape"><p>IF THEY ARE OVER IT</p><span>{current.rescue}</span></div>
+                <div><p>THEY ARE LEARNING</p><span>{current.learning}</span></div>
               </div>
             </div>
 

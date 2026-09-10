@@ -60,3 +60,18 @@ footer { padding:42px 6vw; display:flex; justify-content:space-between; gap:20px
 @media (max-width:900px) { .category-grid { grid-template-columns:repeat(2,1fr); }.result-top,.time-row { align-items:flex-start; flex-direction:column; } }
 @media (max-width:560px) { .topbar { height:58px; padding:0 18px; }.teacher-note { display:none; }.hero { min-height:auto; padding:48px 18px 44px; }.hero h1 { margin:14px auto 16px; font-size:42px; line-height:.98; }.hero-sub { margin-bottom:25px; font-size:15px; line-height:1.5; }.panic-button { width:100%; min-height:68px; padding:15px 20px; box-shadow:5px 5px 0 var(--ink); }.scribble { display:none; }.chooser { padding:48px 14px 56px; }.section-heading { margin-bottom:24px; }.section-heading h2 { font-size:40px; }.category-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }.category { min-height:68px; padding:9px 10px; gap:9px; border-radius:12px; }.category:hover,.category.selected { transform:none; box-shadow:2px 3px 0 rgba(32,53,45,.8); }.category-icon { width:36px; height:36px; flex-basis:36px; }.category-icon svg { width:25px; height:25px; }.category strong { font-size:12px; line-height:1.15; }.time-row { scroll-margin-top:70px; margin-top:36px; padding-top:28px; gap:18px; }.time-row h3 { font-size:25px; }.time-options { width:100%; }.time-options button { flex:1; min-width:0; padding:10px 6px; }.result-wrap { padding:28px 10px 36px; }.result-card { padding:22px 17px; box-shadow:5px 5px 0 var(--ink); }.result-top { flex-direction:row; align-items:flex-start; gap:10px; }.result-top h2 { font-size:34px; }.duration { padding:6px 9px; font-size:11px; }.say-box { padding:17px 15px; margin:20px 0; border-left-width:5px; }.say-box blockquote { font-size:22px; line-height:1.3; }.do-this li { margin:12px 0; font-size:14px; line-height:1.45; }.side-notes { grid-template-columns:1fr; margin-top:22px; padding-top:18px; }.result-actions { flex-direction:column; margin-top:24px; padding-top:20px; }.result-actions button { width:100%; min-height:46px; } footer { flex-direction:column; text-align:center; } footer span { text-align:center; } }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior:auto !important; transition:none !important; } }
+
+/* A teacher's working notes, with the rescue flow kept in place. */
+:root{--ink:#252622;--cream:#f0efeb;--paper:#f8f5ef;--red:#98553d;--green:#797b68;--yellow:#e8d8b4;--pale:#e0e2d6}
+.topbar{background:var(--cream);backdrop-filter:none}.hero{background:none}.scribble{display:none}
+.hero h1,.section-heading h2,.result-top h2{font-weight:600}
+.section-heading p,.step-label,.result-category,.card-label,.say-box p,.side-notes p,.duration{font-family:monospace;font-weight:400}
+.panic-button,.panic-button:hover,.panic-button:active{border:1px solid var(--red);border-radius:0;box-shadow:none;transform:none}
+.category{border:0;border-top:1px solid #aaa69b;border-radius:0;background:none}
+.category:hover,.category.selected{box-shadow:none;transform:none;border-color:var(--red);background:#e5e2d9}
+.time-options button,.result-actions button,.duration{border-radius:0;border-width:1px}
+.result-wrap{background:var(--cream)}.result-card{border:0;border-top:1px solid #aaa69b;border-bottom:1px solid #aaa69b;background:none;box-shadow:none}
+.say-box{background:none;border-left:1px solid var(--red);padding-top:0;padding-bottom:0}
+.side-notes>div,.side-notes .escape{background:none;padding-left:0}
+footer{background:var(--ink);flex-wrap:wrap}
+.playground-link{display:inline-flex;align-items:center;min-height:44px;color:var(--paper);font:12px monospace;text-decoration:none}.playground-link:hover{text-decoration:underline}

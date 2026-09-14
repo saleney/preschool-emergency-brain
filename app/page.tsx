@@ -239,8 +239,6 @@ export default function Home() {
 
       <footer>
         <a className="playground-link" href="https://saleney.github.io/">← Back to Salene’s Playground</a>
-        <p><strong>You are not unprepared.</strong> Your retrieval system is simply offline.</p>
-        <span>Built with deep respect for teachers holding seventeen things in their heads.</span>
       </footer>
     </main>
   );

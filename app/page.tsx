@@ -161,23 +161,19 @@ export default function Home() {
     <main>
       <header className="topbar">
         <a className="brand" href="#top" aria-label="Emergency Brain home"><span>✦</span> EMERGENCY BRAIN</a>
-        <span className="teacher-note">Made for the moment your teacher brain leaves the building.</span>
       </header>
 
       <section className="hero" id="top">
         <div className="scribble scribble-one" aria-hidden="true">A</div>
         <div className="scribble scribble-two" aria-hidden="true">✿</div>
         <h1>Fourteen children are looking at you.</h1>
-        <p className="hero-sub">You know hundreds of things to do. You can remember exactly none of them. Tap the crisis. Get the words. Save the moment.</p>
         <button type="button" className="panic-button" onClick={generateRandom}>
           <span>JUST GIVE ME SOMETHING</span>
-          <small>No choices. Just rescue me.</small>
         </button>
       </section>
 
       <section className="chooser" aria-labelledby="need-heading">
         <div className="section-heading">
-          <p>OR CHOOSE</p>
           <h2 id="need-heading">What do you need?</h2>
         </div>
         <div className="category-grid">
@@ -191,7 +187,6 @@ export default function Home() {
 
         <div className="time-row" ref={timeSectionRef}>
           <div>
-            <p className="step-label">THEN</p>
             <h3>How much time do you have?</h3>
           </div>
           <div className="time-options">
